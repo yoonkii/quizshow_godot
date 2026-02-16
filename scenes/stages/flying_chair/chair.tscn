@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://cchair00001"]
+
+[ext_resource type="Script" path="res://scripts/stages/flying_chair_controller.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chair"]
+albedo_color = Color(0.6, 0.3, 0.1, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_seat"]
+size = Vector3(0.8, 0.1, 0.8)
+material = SubResource("StandardMaterial3D_chair")
+
+[sub_resource type="BoxMesh" id="BoxMesh_back"]
+size = Vector3(0.8, 0.8, 0.1)
+material = SubResource("StandardMaterial3D_chair")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_base"]
+size = Vector3(0.8, 0.5, 0.8)
+
+[node name="Chair" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="LaunchPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.35)
+
+[node name="SeatMesh" type="MeshInstance3D" parent="LaunchPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.35)
+mesh = SubResource("BoxMesh_seat")
+
+[node name="BackMesh" type="MeshInstance3D" parent="LaunchPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("BoxMesh_back")
+
+[node name="SeatPosition" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="ChairBase" type="StaticBody3D" parent="."]
+
+[node name="BaseCollision" type="CollisionShape3D" parent="ChairBase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_base")

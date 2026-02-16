@@ -1,0 +1,18 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Claude Code local settings (personal, not shared)
+.claude/settings.local.json
+.claude/plans/
+CLAUDE.local.md
+
+# Python backend
+server/__pycache__/
+server/.env
+server/*.pyc
+server/venv/
+
+# OS files
+.DS_Store
+Thumbs.db

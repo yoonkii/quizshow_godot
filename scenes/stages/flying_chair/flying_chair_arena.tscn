@@ -1,0 +1,73 @@
+[gd_scene load_steps=11 format=3 uid="uid://carena00001"]
+
+[ext_resource type="Script" path="res://scripts/stages/flying_chair_stage.gd" id="1_stage"]
+[ext_resource type="Script" path="res://scripts/camera/game_camera.gd" id="2_camera"]
+[ext_resource type="PackedScene" uid="uid://cchair00001" path="res://scenes/stages/flying_chair/chair.tscn" id="3_chair"]
+[ext_resource type="PackedScene" uid="uid://cpoolzone01" path="res://scenes/stages/flying_chair/pool_zone.tscn" id="4_pool"]
+[ext_resource type="PackedScene" uid="uid://cquizpanel01" path="res://scenes/ui/quiz_panel.tscn" id="5_quiz"]
+[ext_resource type="PackedScene" uid="uid://cresultovl01" path="res://scenes/ui/result_overlay.tscn" id="6_result"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.3, 0.5, 0.9, 1.0)
+sky_horizon_color = Color(0.6, 0.7, 0.9, 1.0)
+ground_bottom_color = Color(0.2, 0.3, 0.1, 1.0)
+ground_horizon_color = Color(0.6, 0.7, 0.9, 1.0)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.6, 0.7, 1.0)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.35, 0.55, 0.35, 1.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(30, 0.5, 30)
+
+[node name="FlyingChairArena" type="Node3D"]
+script = ExtResource("1_stage")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 10, 0)
+shadow_enabled = true
+
+[node name="ArenaFloor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+
+[node name="FloorCollision" type="CollisionShape3D" parent="ArenaFloor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="FloorMesh" type="CSGBox3D" parent="ArenaFloor"]
+size = Vector3(30, 0.5, 30)
+material = SubResource("StandardMaterial3D_floor")
+
+[node name="ChairRow" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Chair_0" parent="ChairRow" instance=ExtResource("3_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="PoolZone" parent="." instance=ExtResource("4_pool")]
+
+[node name="GameCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0, 6, 10)
+current = true
+fov = 70.0
+script = ExtResource("2_camera")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="QuizPanel" parent="UILayer" instance=ExtResource("5_quiz")]
+
+[node name="ResultOverlay" parent="." instance=ExtResource("6_result")]

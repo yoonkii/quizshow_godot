@@ -1,0 +1,72 @@
+[gd_scene load_steps=2 format=3 uid="uid://cquizpanel01"]
+
+[ext_resource type="Script" path="res://scripts/ui/quiz_panel_controller.gd" id="1_script"]
+
+[node name="QuizPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -280.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_script")
+
+[node name="PanelBg" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="PanelBg"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 10.0
+offset_right = -40.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="QuestionLabel" type="RichTextLabel" parent="PanelBg/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[center]문제가 여기에 표시됩니다[/center]"
+fit_content = true
+
+[node name="HSeparator" type="HSeparator" parent="PanelBg/VBox"]
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="PanelBg/VBox"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="AnswerInput" type="LineEdit" parent="PanelBg/VBox/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "답을 입력하세요..."
+
+[node name="SubmitButton" type="Button" parent="PanelBg/VBox/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "제출 (Enter)"
+
+[node name="TimerBar" type="ProgressBar" parent="PanelBg/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="RemainingLabel" type="Label" parent="PanelBg/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "남은 문제: 10"
